@@ -76,7 +76,7 @@ def check_routes(products):
         # expected final: hub link resolved (relative links resolve onto cola-pages)
         expected = p["link"]
         if not expected.startswith("http"):
-            expected = urllib.parse.urljoin("https://gardnerscot.github.io/cola-pages/products/", expected)
+            expected = urllib.parse.urljoin("https://pages.sg1-labs.us/products/", expected)
         if "cola-dispatch.marswave-543.workers.dev" in final:
             drift.append({"kind": "route_handout", "slug": slug,
                           "detail": f"go.sg1-labs.us/{slug} lands on the STALE handout worker page, hub says {expected}"})
