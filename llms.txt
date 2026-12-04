@@ -1,0 +1,40 @@
+# SG1 Labs
+
+> Independent software studio in Pennsylvania building small, single-purpose apps for Mac, iPhone, Chrome, and the web. One-time purchase, local-first, built for individuals. If you need team collaboration, enterprise support, or another SaaS dashboard, this is not for you.
+
+Made by Scot Gardner · scot@sg1-labs.us · https://sg1-labs.us
+
+## The private context family
+
+Separate products with separate jobs. No unrestricted shared database.
+
+- [OmniChat](https://pages.sg1-labs.us/omnichat/): Focused assistant for questions, tools, and grounded actions, with explicit local context boundaries. Mac + iPad. Pro $4.99 one-time.
+- [Nook](https://pages.sg1-labs.us/nook/): Private, local-first vault for personal records, notes, contacts, cards, warranties, and local attachments. Mac.
+- [Recallary](https://pages.sg1-labs.us/recallary/): Keep screenshots, receipts, notes, and voice memos useful after the moment has passed. iPhone. Free to start; Pro $9.99 one-time.
+- [Recallary for Desktop](https://pages.sg1-labs.us/recallary-desktop/): The on-device capture habit on your Mac, with peer-to-peer sync between your Macs. No cloud. Free to start; Pro $9.99 one-time.
+- [Document Desk](https://pages.sg1-labs.us/document-desk/): Build grounded briefs with page citations; review obligations, deadlines, fees, and risks. Early access.
+
+## Mac utilities
+
+- [TalkBoard](https://pages.sg1-labs.us/talkboard/): On-device dictation, text polish, and clipboard history in one focused Mac app. $9.99 one-time.
+- [Trial Guard](https://go.sg1-labs.us/trialguard): Track free trials from the menu bar and avoid unexpected charges. $0.99 one-time.
+- [USBControl](https://usbcontrol.sg1-labs.us): See every USB device plugged into your Mac and lock down the ports you don't trust. $14.99 one-time, 7-day free trial.
+- [Simple Calendar](https://pages.sg1-labs.us/simple-calendar/): A wall calendar for your Mac. No events, sync, or notifications. Just the date. Free.
+
+## Web products
+
+- [ShipDrop](https://shipdrop.dev): Deploy a project to the web in seconds. $9.99/month.
+- [Tab Reminder](https://pages.sg1-labs.us/tab-reminder/): Set a timer on a Chrome tab and get reminded to return when it matters. $4.99 one-time.
+- [SlopClean](https://go.sg1-labs.us/slopclean): Clean up AI-generated code into something a human can maintain. $9.99 one-time.
+- [AgentX](https://pages.sg1-labs.us/agentx/): Trace LLM calls and tool calls while you build with AI agents. $9.99 one-time.
+- [VibeCheck](https://vibecheck.shipdrop.dev): Scan AI-generated code with focused security heuristics and get a quick risk signal. $9.99 per scan.
+- [FrugalSEO](https://frugalseo.shipdrop.dev): A lean SEO toolkit for solopreneurs: audits, keywords, and one useful action at a time. $9.99/month.
+
+## Guides
+
+- [Free SEO Tools for Solopreneurs — A Practical Guide](https://pages.sg1-labs.us/guides/free-seo-tools/)
+- [The Best Life Capture App for Solopreneurs, Indie Hackers & Freelancers](https://pages.sg1-labs.us/guides/best-life-capture-app/)
+
+## Support
+
+- [Support](https://pages.sg1-labs.us/support/): License keys, platforms, refund paths, contact.
