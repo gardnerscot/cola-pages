@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+# /index.html is the same file as each directory's canonical / URL (self-canonical
+# tags in every page). GitHub Pages cannot emit true 301s, so keep crawlers on the
+# directory form only (c_duplicate_titles: /index.html variants duplicate every title).
+Disallow: /index.html
 
 Sitemap: https://pages.sg1-labs.us/sitemap.xml
