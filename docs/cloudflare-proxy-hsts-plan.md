@@ -52,3 +52,7 @@ so SNI www fell through to the default vhost (expired ownruntime.com cert,
 Fix: one-line server_name edit in /etc/nginx/sites-enabled/wordpress-ssl +
 reload. www now 301s to apex, end-to-end 200. api.sg1-labs.us has no DNS
 record (non-issue). includeSubDomains flip now unblocked — Scot's hand.
+
+## includeSubDomains ON 12/8 10:07 — final
+Header now: Strict-Transport-Security: max-age=31536000; includeSubDomains
+(verified via DFW edge). t_https fully closed at audit spec. Preload stays OFF.
