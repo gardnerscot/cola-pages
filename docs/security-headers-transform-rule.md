@@ -31,3 +31,10 @@ Disable the rule — GitHub Pages responses (no headers) serve again instantly.
 ## Verify
     curl -sI https://pages.sg1-labs.us/ | grep -iE "content-security|x-frame|referrer"
 Then click through every main page once (esp. stakeshot waitlist + doggio fonts).
+
+## APPLIED 12/8 10:18 — verified, zero violations
+Real-browser check (headless Chrome, console log) on stakeshot, doggio-customs
+fonts page, hub, recallary, products, nook: 0 CSP violations after adding
+https://static.cloudflareinsights.com (script-src) + https://cloudflareinsights.com
+(connect-src) — Cloudflare auto-injects its Web Analytics beacon into proxied
+pages; it never appears in repo HTML and was invisible to the static inventory.
