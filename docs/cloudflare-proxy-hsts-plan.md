@@ -44,3 +44,11 @@ downtime risk beyond the one-minute TTL window.
   api.sg1-labs.us has no TLS; flip ON after www cert fix
 - Preload: OFF
 - http→https 301 still passing through CF
+
+## www 526 FIXED 12/8 10:06
+Root cause: nginx sg1-labs.us server block lacked www.sg1-labs.us in server_name,
+so SNI www fell through to the default vhost (expired ownruntime.com cert,
+2026-10-04). Cert itself already covered www (valid to 2027-01-22).
+Fix: one-line server_name edit in /etc/nginx/sites-enabled/wordpress-ssl +
+reload. www now 301s to apex, end-to-end 200. api.sg1-labs.us has no DNS
+record (non-issue). includeSubDomains flip now unblocked — Scot's hand.
