@@ -1,0 +1,37 @@
+# Cloudflare proxy flip + HSTS — pages.sg1-labs.us
+
+## Current state (measured 12/8 09:52)
+- HTTPS serving: PASS — GitHub Pages, Let's Encrypt cert valid to Feb 17 2027
+- HTTP→HTTPS redirect: PASS — http://pages.sg1-labs.us/ → 301 → https
+- HSTS header: MISSING — `Strict-Transport-Security` absent from every response
+  (GitHub Pages does not allow custom response headers — this is a platform
+  ceiling, not a config mistake)
+
+## Why Cloudflare is the fix
+`sg1-labs.us` DNS already lives on Cloudflare (kipp/lana nameservers).
+`pages.sg1-labs.us` is currently **DNS-only** (grey cloud), pointing straight
+at GitHub Pages. Flipping it to **proxied** (orange cloud) puts Cloudflare in
+front, where headers are settable.
+
+## The flip (Scot's hand, ~2 min)
+1. Cloudflare dashboard → `sg1-labs.us` zone → DNS
+2. Find the `pages` record → toggle **Proxy status** to "Proxied"
+3. SSL/TLS → Edge Certificates → **Enable HSTS**:
+   - Max age: 31536000 (12 months)
+   - includeSubDomains: ON
+   - Preload: OFF (leave off until the whole zone is confirmed https)
+4. SSL/TLS mode must be **Full (strict)** — GitHub Pages serves a valid cert
+
+## After the flip, also becomes possible (same flip, two audit findings)
+- Real HTTP 301 redirects for `/x/index.html` → `/x/` variants
+  (c_duplicate_titles escape hatch — needs a Transform Rule or Bulk Redirect)
+- Cache + TLS termination at the edge
+
+## Rollback
+Flip Proxy back to DNS-only — GitHub Pages serves directly again, zero
+downtime risk beyond the one-minute TTL window.
+
+## Verification after flip
+    curl -sI https://pages.sg1-labs.us/ | grep -i strict-transport
+    # expect: Strict-Transport-Security: max-age=31536000; includeSubDomains
+    curl -sI http://pages.sg1-labs.us/ | grep -iE "301|location"
