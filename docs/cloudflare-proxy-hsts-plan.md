@@ -35,3 +35,12 @@ downtime risk beyond the one-minute TTL window.
     curl -sI https://pages.sg1-labs.us/ | grep -i strict-transport
     # expect: Strict-Transport-Security: max-age=31536000; includeSubDomains
     curl -sI http://pages.sg1-labs.us/ | grep -iE "301|location"
+
+## APPLIED 12/8 10:00 — verified live
+- Proxy flip: DONE (cf-ray IAD/EWR, server: cloudflare)
+- HSTS: ON, max-age=31536000 — verified from 3 edge PoPs
+- No-Sniff: ON (x-content-type-options: nosniff verified)
+- includeSubDomains: OFF — www.sg1-labs.us is 526 (origin cert invalid) and
+  api.sg1-labs.us has no TLS; flip ON after www cert fix
+- Preload: OFF
+- http→https 301 still passing through CF
